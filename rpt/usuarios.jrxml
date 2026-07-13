@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="usuarios" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="f4d7b6ef-6ced-4b5f-8066-4df4a36eec8c">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="DESDE_ID" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="HASTA_ID" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="EMPRESA" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="USUARIOS" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select * from usuarios where id_usuario >= $P{DESDE_ID} and id_usuario<= $P{HASTA_ID}]]>
+	</queryString>
+	<field name="id_usuario" class="java.lang.Integer"/>
+	<field name="nombre_usuario" class="java.lang.String"/>
+	<field name="usuario_usuario" class="java.lang.String"/>
+	<field name="clave_usuario" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch">
+			<staticText>
+				<reportElement x="184" y="25" width="199" height="34" forecolor="#0066FF" uuid="067e295d-3242-49a5-9e70-252f5903805e"/>
+				<textElement>
+					<font fontName="Comic Sans MS" size="20" isBold="true" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Listado de Usuarios]]></text>
+			</staticText>
+			<line>
+				<reportElement x="16" y="60" width="481" height="1" uuid="72a4a960-5739-4f0e-bd9a-cea84b0a5457"/>
+			</line>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch">
+			<textField>
+				<reportElement x="216" y="0" width="100" height="20" uuid="a0057d6c-7416-4d20-9a01-0e5e53a0fae6"/>
+				<textFieldExpression><![CDATA[$P{EMPRESA}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="56" y="0" width="100" height="20" uuid="dec3572b-abc5-4e01-b167-30cb790d6ac2"/>
+				<textFieldExpression><![CDATA[$P{USUARIOS}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="16" y="21" width="481" height="1" uuid="a35d0c05-2a7f-4226-87ce-24dbe9fb7ce1"/>
+			</line>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="61" splitType="Stretch">
+			<staticText>
+				<reportElement x="16" y="0" width="100" height="20" uuid="baf9a9bc-d56a-4ef2-a96c-204febf67d43"/>
+				<text><![CDATA[id_usuario]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="138" y="2" width="100" height="20" uuid="41219677-100d-4ab0-97c1-de453556fc45"/>
+				<text><![CDATA[nombre_usuario]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="265" y="2" width="100" height="20" uuid="2682b3f6-65ff-4f72-afb4-68052354beaf"/>
+				<text><![CDATA[usuario_usuario]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="397" y="2" width="100" height="20" uuid="165449c0-72ce-4a44-9357-be83aa854bd4"/>
+				<text><![CDATA[clave_usuario]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="125" splitType="Stretch">
+			<textField>
+				<reportElement x="16" y="21" width="100" height="20" uuid="8b63d2a7-6e1f-4a80-a04c-8f62e0cfdf4a"/>
+				<textFieldExpression><![CDATA[$F{id_usuario}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="138" y="21" width="100" height="20" uuid="2efe29e3-3c1f-48f3-9166-4ff4f03753a8"/>
+				<textFieldExpression><![CDATA[$F{nombre_usuario}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="265" y="21" width="100" height="20" uuid="a57b73a0-6301-4cf9-943a-5aae22352135"/>
+				<textFieldExpression><![CDATA[$F{usuario_usuario}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="397" y="21" width="100" height="20" uuid="9a6dd386-4b69-44a2-9f1e-d6e7f9cfd457"/>
+				<textFieldExpression><![CDATA[$F{clave_usuario}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>
